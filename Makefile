@@ -12,7 +12,7 @@ all:
 	dd if=./bin/kernel.bin >> ./bin/os.bin
 	dd if=/dev/zero bs=512 count=8 >> ./bin/os.bin
 
-clean :
+clean:
 	rm -f ./bin/boot.bin
 	rm -f ./bin/kernel.bin
 	rm -f ./bin/os.bin
@@ -20,3 +20,5 @@ clean :
 	rm -f ./build/kernel.o
 	rm -f ./build/completeKernel.o
 
+run:
+	qemu-system-i386 -fda bin/os.bin
